@@ -1,0 +1,185 @@
+/* Colours come from the host when there is one. The fallbacks are for this remote's own page. */
+.forecast {
+  --bar: var(--deep-water, #0f5c82);
+  --quiet: var(--shallow-water, #b4d5e3);
+  color: var(--ink, #14252f);
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block-end: 1rem;
+}
+
+/* A fixed basis, so the day buttons stay put when the sentence next to them changes length. */
+.header > div {
+  flex: 1 1 16rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.verdict {
+  margin: 0.4rem 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+.days {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.days label {
+  position: relative;
+  cursor: pointer;
+}
+
+.days input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.days span {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-block-end: 3px solid var(--quiet);
+  font-size: 1.0625rem;
+}
+
+.days input:checked + span {
+  border-color: var(--bar);
+  font-weight: 700;
+}
+
+.days input:focus-visible + span {
+  outline: 3px solid var(--bar);
+  outline-offset: 2px;
+}
+
+/* As tall as a full table, so the page doesn't jump while another beach loads. */
+.hours {
+  min-block-size: 26.5rem;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.table thead th {
+  padding-block: 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: start;
+}
+
+.table th:nth-child(1) {
+  inline-size: 4rem;
+}
+
+.table th:nth-child(2) {
+  inline-size: 5.5rem;
+}
+
+.table tbody th {
+  font-weight: 400;
+  text-align: start;
+}
+
+.table tbody tr {
+  block-size: 2.0625rem;
+}
+
+.from {
+  white-space: nowrap;
+}
+
+.from svg {
+  margin-inline: -0.35rem 0.25rem;
+  vertical-align: middle;
+}
+
+/* The scale runs from 0 to 40 knots. */
+.bar {
+  --unit: calc(100% / 40);
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 1.5rem;
+}
+
+.bar strong {
+  box-sizing: border-box;
+  inline-size: calc(var(--knots) * var(--unit));
+  min-inline-size: 1.75rem;
+  padding-inline: 0.5rem;
+  background: var(--quiet);
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+[data-rideable='true'] .bar strong {
+  background: var(--bar);
+  color: #fff;
+}
+
+/* Gusts: a thin line from the average speed up to the strongest gust. */
+.gusts {
+  position: absolute;
+  inset-inline-start: calc(var(--gusts) * var(--unit));
+  padding-inline-start: 0.5rem;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--knots) * var(--unit));
+  inline-size: calc((var(--gusts) - var(--knots)) * var(--unit));
+  block-size: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.problem {
+  max-inline-size: 26rem;
+  font-size: 1.0625rem;
+}
+
+.problem button {
+  padding: 0.625rem 1rem;
+  border: 0;
+  background: var(--bar);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.problem button:focus-visible {
+  outline: 3px solid var(--ink, #14252f);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
