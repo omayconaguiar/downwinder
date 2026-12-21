@@ -12,12 +12,9 @@ export default defineConfig({
   },
   webServer: deployedUrl
     ? undefined
-    : ['spots:3001', 'forecast:3002', 'shell:3000'].map((app) => {
-        const [name, port] = app.split(':');
-        return {
-          command: `pnpm --filter ${name} preview`,
-          url: `http://localhost:${port}`,
-          reuseExistingServer: !process.env.CI,
-        };
-      }),
+    : Object.entries({ spots: 3001, forecast: 3002, shell: 3000 }).map(([name, port]) => ({
+        command: `pnpm --filter ${name} preview`,
+        url: `http://localhost:${port}`,
+        reuseExistingServer: !process.env.CI,
+      })),
 });
