@@ -1,3 +1,6 @@
 packages:
   - apps/*
   - packages/*
+
+# Without this, an old Node only gets a warning, and then `pnpm test` passes without running any test.
+engineStrict: true
