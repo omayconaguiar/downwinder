@@ -4,7 +4,7 @@ A wind board for the kitesurf route along the Ceará coast in Brazil. The page i
 
 **[Open the live app](https://production-shell-downwinder-omayconaguiar-ze.zephyrcloud.app)** and turn on "Show seams" to see the version of each part and where it was loaded from.
 
-**[Watch the demo](https://github.com/omayconaguiar/downwinder/releases/tag/demo-video)** (2 min 59 s, turn the sound on) for the steps that made it work, the deployment workflow, and the application running.
+**[Watch the demo](https://github.com/omayconaguiar/downwinder/releases/tag/demo-video)** (turn the sound on) for the steps that made it work, the deployment workflow, and the application running.
 
 ![The page with its seams showing: the chart and the forecast are outlined, each labelled with its version and address](docs/seams.png)
 
