@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["@rsbuild/core/types", "node"],
+    /* Types only: this checks the host against the remotes' real source. The code itself is
+       never bundled here, it is loaded in the browser. */
+    "paths": {
+      "spots/*": ["../spots/src/*"],
+      "forecast/*": ["../forecast/src/*"]
+    }
+  },
+  "include": ["src", "*.ts"]
+}

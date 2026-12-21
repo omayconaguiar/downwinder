@@ -1,0 +1,40 @@
+.slot {
+  outline: 2px dashed transparent;
+  outline-offset: 0.75rem;
+  transition: outline-color 0.2s;
+}
+
+.slot[data-seam='true'] {
+  outline-color: var(--seam);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    transition: none;
+  }
+}
+
+.message {
+  max-inline-size: 28rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.message p {
+  margin: 0 0 1rem;
+}
+
+.message button {
+  padding: 0.625rem 1rem;
+  border: 0;
+  background: var(--deep-water);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.message button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}

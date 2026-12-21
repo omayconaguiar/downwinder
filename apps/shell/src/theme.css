@@ -1,0 +1,20 @@
+/* The host owns the palette, taken from printed nautical charts. Remotes read these variables. */
+:root {
+  --ink: #14252f;
+  --open-sea: #f3f9fb;
+  --shallow-water: #b4d5e3;
+  --deep-water: #0f5c82;
+  --land: #ecd9a3;
+  /* Charts print notes in magenta so they never blend in with the map. Here it marks seams. */
+  --seam: #b3126f;
+}
+
+body {
+  margin: 0;
+  background: var(--open-sea);
+  color: var(--ink);
+  font-family: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  font-size: 1.0625rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.4;
+}

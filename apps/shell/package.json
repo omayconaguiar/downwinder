@@ -1,0 +1,33 @@
+{
+  "name": "shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ZE_DISABLED=true rsbuild dev",
+    "build": "ZE_FAIL_BUILD=true rsbuild build && node check-remotes.ts",
+    "preview": "rsbuild preview",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@downwinder/kit": "workspace:*",
+    "@fontsource/alegreya-sans": "5.3.1",
+    "@module-federation/enhanced": "2.9.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@rsbuild/core": "2.3.10",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "zephyr-rsbuild-plugin": "1.11.0"
+  },
+  "zephyr:dependencies": {
+    "spots": "zephyr:spots@production",
+    "forecast": "zephyr:forecast@production"
+  }
+}
