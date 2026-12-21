@@ -4,6 +4,8 @@ A wind board for the kitesurf route along the Ceará coast in Brazil. The page i
 
 **[Open the live app](https://production-shell-downwinder-omayconaguiar-ze.zephyrcloud.app)** and turn on "Show seams" to see the version of each part and where it was loaded from.
 
+**[Watch the demo](https://github.com/omayconaguiar/downwinder/releases/tag/demo-video)** (2 min 44 s, turn the sound on) for the setup, the deployment, and an update to one remote.
+
 ![The page with its seams showing: the chart and the forecast are outlined, each labelled with its version and address](docs/seams.png)
 
 | Folder | What it is | What it owns |
@@ -34,7 +36,7 @@ pnpm build:local && pnpm e2e
 
 ## Deploy it
 
-With Zephyr, a build is a deployment. `withZephyr()` uploads the output to Zephyr's own hosting, the default integration, so there is no cloud account to connect. The organization, project and app names come from the Git remote and each `package.json`.
+With Zephyr, a build is a deployment. `withZephyr()` uploads the output to Zephyr's own hosting, the default integration, so there is no cloud account to connect. The organization, project and app names come from the Git remote and each `package.json`, so fork this repository first to deploy your own copy.
 
 The first time, the order matters, because the shell can only point at remotes that exist:
 
@@ -56,7 +58,7 @@ To undo a release, open DevOps, Redeployment and redeploy the older version. The
 
 **One dead remote can't take the page down.** Module Federation's default share strategy, `version-first`, contacts every remote before React loads, so an unreachable remote leaves the page blank. The shell uses `loaded-first` and gives each remote its own `Suspense` and error boundary. `e2e/downwinder.spec.ts` turns each remote off and checks that the rest still works.
 
-**A missing remote fails the build.** When Zephyr can't find a remote it prints a warning and still uploads the host, with the remote's localhost address inside. `ZE_FAIL_BUILD` doesn't cover that case, so `apps/shell/check-remotes.ts` does.
+**A missing remote fails the build.** When Zephyr can't find a remote it prints a warning and still uploads the host, with the remote's localhost address inside. That is on purpose, so a host can be built before its remotes. The [docs](https://docs.zephyr-cloud.io/features/automation) say `ZE_FAIL_BUILD` covers remote lookups, but in plugin version 1.11.0 a lookup only fails the build when Zephyr can't be reached, not when the remote doesn't exist. `apps/shell/check-remotes.ts` covers that case.
 
 **The shell is typechecked against the remotes' source.** `paths` in `apps/shell/tsconfig.json` point at the sibling folders, so changing a remote's props breaks `pnpm typecheck` before anything is deployed. Rsbuild would also use those paths to bundle the source, so the shell turns that off with `resolve.aliasStrategy`. With the apps in separate repositories, I would use the type archives that Module Federation generates instead.
 
