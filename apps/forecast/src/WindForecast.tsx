@@ -7,6 +7,7 @@ import {
   formatHour,
   isRideable,
   RIDEABLE_KNOTS,
+  strongestHour,
   type WindHour,
 } from './wind.ts';
 import styles from './WindForecast.module.css';
@@ -75,8 +76,15 @@ function describe(hours: WindHour[]): string {
 }
 
 function HourTable({ hours }: { hours: WindHour[] }) {
+  const peak = strongestHour(hours);
   return (
     <table className={styles.table}>
+      {peak && (
+        <caption>
+          Strongest at {formatHour(peak.hour)}: {Math.round(peak.knots)} knots, gusting to{' '}
+          {Math.round(peak.gusts)}
+        </caption>
+      )}
       <thead>
         <tr>
           <th scope="col">Hour</th>

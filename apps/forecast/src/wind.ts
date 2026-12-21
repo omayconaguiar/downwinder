@@ -67,6 +67,11 @@ export function findRideWindow(hours: WindHour[]): RideWindow | null {
   return byLength[0] ?? null;
 }
 
+/** The hour with the highest average speed. */
+export function strongestHour(hours: WindHour[]): WindHour | undefined {
+  return hours.toSorted((a, b) => b.knots - a.knots)[0];
+}
+
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 /** Turns degrees into one of eight compass points, for example 95 into "E". */

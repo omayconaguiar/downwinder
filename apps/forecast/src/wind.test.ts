@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compassPoint, findRideWindow, toDays, type WindHour } from './wind.ts';
+import { compassPoint, findRideWindow, strongestHour, toDays, type WindHour } from './wind.ts';
 
 const hours = (speeds: number[]): WindHour[] =>
   speeds.map((knots, i) => ({ hour: 6 + i, knots, gusts: knots, from: 90 }));
@@ -15,6 +15,10 @@ test('returns null when the wind never reaches 12 knots', () => {
 
 test('judges the rounded speed, the same number the table shows', () => {
   assert.deepEqual(findRideWindow(hours([11.6])), { start: 6, end: 7 });
+});
+
+test('finds the strongest hour', () => {
+  assert.equal(strongestHour(hours([10, 14.2, 14.4, 9]))?.hour, 8);
 });
 
 test('groups hours by day and drops the night', () => {

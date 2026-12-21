@@ -71,7 +71,7 @@
 
 /* As tall as a full table, so the page doesn't jump while another beach loads. */
 .hours {
-  min-block-size: 26.5rem;
+  min-block-size: 28.75rem;
 }
 
 .table {
@@ -79,6 +79,11 @@
   border-collapse: collapse;
   font-size: 1.0625rem;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+.table caption {
+  padding-block-end: 0.75rem;
+  text-align: start;
 }
 
 .table thead th {
