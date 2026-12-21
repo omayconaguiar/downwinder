@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.mf/
+@mf-types/
+.rspack-profile-*/
+test-results/
+playwright-report/
+*.log
+*.local
+.env*
+.DS_Store
